@@ -154,3 +154,60 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   .sheet-topline { margin: 0 0 28px; }
   .sheet-footer { margin-top: 45px; }
 }
+
+/* Responsive screen layout; preserve A4 print rules. */
+@media screen {
+html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+.workspace{grid-template-columns:minmax(0,1fr)}
+.app-shell,.header-inner,.workspace,.control-panel,.preview-panel,.invoice-sheet,.form-section,.table-scroll,.preview-items-wrap,.field,.input-with-suffix,.summary-box,#ad-slot-native,#ad-slot-native>div{min-width:0;max-width:100%}
+.workspace>*,.form-grid>*,.totals-inputs>*,.sheet-bottom>*,.header-inner>*,.sheet-header>*{min-width:0}
+.field input,.field select,.items-editor input{min-width:0;max-width:100%}
+.form-grid,.totals-inputs,.segmented-control{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field-wide{grid-column:1/-1}
+.currency-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.items-editor{min-width:0;table-layout:fixed}
+.items-editor th{white-space:normal;overflow-wrap:anywhere}
+.items-editor th:last-child{width:38px}
+.item-total{white-space:normal;overflow-wrap:anywhere}
+.preview-items{table-layout:fixed}
+.preview-items th,.preview-items td,.summary-box strong,.document-number{overflow-wrap:anywhere}
+.preview-items td:nth-child(2),.sheet-meta strong,.sheet-brand strong{white-space:normal;overflow-wrap:anywhere}
+.sheet-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ad-slot-native{overflow:hidden;grid-template-columns:minmax(0,1fr)}
+#ad-slot-native iframe,#ad-slot-native img{max-width:100%}
+}
+@media screen and (min-width:1100px){.workspace{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+@media screen and (max-width:1099px){.preview-panel{position:static}.header-inner{flex-wrap:wrap}}
+@media screen and (max-width:599px){
+.header-inner{width:calc(100% - 24px);justify-content:center;text-align:center;gap:12px;padding:18px 0}
+.brand{min-width:0}.header-badge{margin:0;white-space:normal;justify-content:center}
+.header-message{flex:0 0 100%;order:3;padding:12px 0 0;border-inline-start:0;border-top:1px solid rgba(255,255,255,.14)}
+.app-shell{width:calc(100% - 20px)}.control-panel{padding:16px 12px}
+.panel-intro,.choice-label,.preview-toolbar{flex-wrap:wrap;gap:8px}
+.panel-intro{justify-content:center;text-align:center}.choice-label{text-align:center;display:block}.choice-label small{display:block}
+.segment,.currency-chip{min-height:44px}
+.form-grid,.totals-inputs{grid-template-columns:minmax(0,1fr)}
+.field input,.field select,.items-editor input{font-size:16px}
+.items-heading{flex-wrap:wrap}.secondary-button{min-height:44px}
+.table-scroll{margin:0;padding:0;overflow:visible}
+.items-editor,.items-editor tbody{display:block;width:100%}
+.items-editor thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.items-editor tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:white}
+.items-editor td{display:block;min-width:0;padding:0;border:0;text-align:start!important}
+.items-editor td:first-child{width:auto;grid-column:1/-1}
+.items-editor td:nth-child(1)::before{content:"الصنف / الخدمة"}
+.items-editor td:nth-child(2)::before{content:"الكمية"}
+.items-editor td:nth-child(3)::before{content:"سعر الوحدة"}
+.items-editor td:nth-child(4)::before{content:"الإجمالي"}
+.items-editor td:nth-child(-n+4)::before{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+.items-editor td:last-child{justify-self:end;align-self:end}
+.icon-button{width:44px;height:44px}
+.action-row{flex-wrap:wrap}.action-row>button{flex:1 1 100%}
+.invoice-sheet{min-height:0;padding:24px 12px 18px}.sheet-topline{margin:-24px -12px 20px}
+.sheet-header{flex-wrap:wrap}.sheet-brand strong{max-width:none}
+.sheet-meta{gap:6px}.sheet-meta div:not(:first-child){padding-inline-start:5px}
+.preview-items th,.preview-items td{padding:7px 3px;font-size:10px}.preview-items th:first-child{width:18px}
+.sheet-bottom{grid-template-columns:minmax(0,1fr)}.summary-box{max-width:100%}
+.sheet-footer,.site-footer{flex-wrap:wrap}
+}
+@media screen and (max-width:360px){.currency-options{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-meta{grid-template-columns:minmax(0,1fr)}.sheet-meta div:not(:first-child){border:0;padding:0}}
