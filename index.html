@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d8b72">
+  <meta name="description" content="فاتورة برو — صانع الفواتير وعروض الأسعار الفوري بصيغة PDF.">
+  <title>فاتورة برو | صانع الفواتير وعروض الأسعار الفوري PDF</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="فاتورة برو، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">FP</span>
+        <span class="brand-copy">
+          <strong>فاتورة برو</strong>
+          <small>Fatora Pro</small>
+        </span>
+      </a>
+      <div class="header-message">
+        <span class="eyebrow">أداتك اليومية للفوترة</span>
+        <h1>أنشئ مستندك في لحظات.</h1>
+        <p>كل رقم محسوب، وكل نسخة جاهزة للطباعة.</p>
+      </div>
+      <div class="header-badge"><span></span> يعمل محلياً على جهازك</div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="workspace" aria-label="منشئ الفاتورة">
+      <div class="control-panel">
+        <div class="panel-intro">
+          <div>
+            <span class="section-kicker">الخطوة 01</span>
+            <h2>بيانات المستند</h2>
+          </div>
+          <span class="autosave-note"><span class="dot"></span> حفظ تلقائي</span>
+        </div>
+
+        <div class="choice-block">
+          <div class="choice-label"><span>نوع المستند</span><small>يتغير عنوان الورقة تلقائياً</small></div>
+          <div class="segmented-control" role="group" aria-label="نوع المستند">
+            <button type="button" class="segment active" data-doc-type="invoice">فاتورة مبيعات</button>
+            <button type="button" class="segment" data-doc-type="quote">عرض سعر رسمي</button>
+          </div>
+        </div>
+
+        <div class="choice-block currency-block">
+          <div class="choice-label"><span>العملة</span><small>اختر عملة المستند</small></div>
+          <div class="currency-options" role="group" aria-label="العملة">
+            <button type="button" class="currency-chip active" data-currency="sar"><b>ر.س</b><span>سعودي</span></button>
+            <button type="button" class="currency-chip" data-currency="yer"><b>ر.ي</b><span>يمني</span></button>
+            <button type="button" class="currency-chip" data-currency="usd"><b>$</b><span>دولار</span></button>
+            <button type="button" class="currency-chip" data-currency="aed"><b>د.إ</b><span>إماراتي</span></button>
+          </div>
+        </div>
+
+        <form id="invoice-form" autocomplete="off">
+          <div class="form-section">
+            <div class="subsection-heading"><span class="number-badge">02</span><div><h3>الأطراف والتفاصيل</h3><p>المعلومات التي ستظهر أعلى المستند</p></div></div>
+            <div class="form-grid">
+              <label class="field field-wide">اسم المتجر / المؤسسة<input id="seller-name" name="sellerName" type="text" placeholder="مثال: متجر الأفق" data-main-field="sellerName"></label>
+              <label class="field">رقم الجوال<input id="seller-phone" name="sellerPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" data-main-field="sellerPhone"></label>
+              <label class="field">اسم العميل<input id="customer-name" name="customerName" type="text" placeholder="اسم العميل أو الشركة" data-main-field="customerName"></label>
+              <label class="field">رقم المستند<input id="invoice-number" name="invoiceNumber" type="text" data-main-field="invoiceNumber"></label>
+              <label class="field">التاريخ<input id="issue-date" name="issueDate" type="date" data-main-field="issueDate"></label>
+            </div>
+          </div>
+
+          <div class="form-section items-section">
+            <div class="subsection-heading items-heading"><span class="number-badge">03</span><div><h3>الأصناف والخدمات</h3><p>أضف ما تقدمه، ودع الحسابات علينا</p></div><button type="button" class="secondary-button" id="add-item"><span aria-hidden="true">+</span> إضافة صنف</button></div>
+            <div class="table-scroll">
+              <table class="items-editor">
+                <thead><tr><th scope="col">الصنف / الخدمة</th><th scope="col">الكمية</th><th scope="col">سعر الوحدة</th><th scope="col">الإجمالي</th><th scope="col"><span class="sr-only">حذف</span></th></tr></thead>
+                <tbody id="items-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="form-section totals-section">
+            <div class="subsection-heading"><span class="number-badge">04</span><div><h3>المجموع والضريبة</h3><p>خيارات إضافية، اتركها صفراً إن لم تلزم</p></div></div>
+            <div class="totals-inputs">
+              <label class="field">الخصم <span class="optional">اختياري</span><div class="input-with-suffix"><input id="discount-input" type="number" min="0" step="0.01" value="0" inputmode="decimal"><span>خصم</span></div></label>
+              <label class="field">ضريبة القيمة المضافة<select id="tax-rate"><option value="0">بدون ضريبة — 0%</option><option value="15">ضريبة القيمة المضافة — 15%</option></select></label>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="primary-button" id="print-button"><span class="button-icon" aria-hidden="true">↓</span> حفظ PDF / طباعة</button>
+            <button type="button" class="ghost-button" id="clear-button">مسح البيانات</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-toolbar"><div><span class="section-kicker">المعاينة الحية</span><strong>تظهر النتيجة هنا فوراً</strong></div><span class="a4-label">A4 · جاهز للطباعة</span></div>
+        <article class="invoice-sheet" id="invoice-preview" aria-label="معاينة المستند">
+          <div class="sheet-topline"></div>
+          <header class="sheet-header">
+            <div class="sheet-brand"><span class="sheet-mark">FP</span><div><strong id="preview-seller-name">اسم المتجر / المؤسسة</strong><small id="preview-seller-phone">رقم الجوال</small></div></div>
+            <div class="document-heading"><span class="document-label" id="preview-document-label">فاتورة مبيعات</span><h2 id="preview-document-title">فاتورة مبيعات</h2><span class="document-number" id="preview-invoice-number">FP-2026-0001</span></div>
+          </header>
+          <div class="sheet-meta"><div><span>إلى</span><strong id="preview-customer-name">اسم العميل</strong></div><div><span>تاريخ الإصدار</span><strong id="preview-issue-date">—</strong></div><div><span>العملة</span><strong id="preview-currency">ريال سعودي (ر.س)</strong></div></div>
+          <div class="sheet-rule"></div>
+          <div class="preview-items-wrap">
+            <table class="preview-items"><thead><tr><th>#</th><th>الصنف / الخدمة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody id="preview-items-body"></tbody></table>
+          </div>
+          <div class="sheet-bottom">
+            <div class="note-box"><span>ملاحظة</span><p>شكراً لتعاملكم معنا. يسعدنا خدمتكم دائماً.</p></div>
+            <div class="summary-box"><div><span>المجموع الفرعي</span><strong id="preview-subtotal">0.00 ر.س</strong></div><div><span>الخصم</span><strong id="preview-discount">0.00 ر.س</strong></div><div><span>الضريبة <em id="preview-tax-rate">0%</em></span><strong id="preview-tax">0.00 ر.س</strong></div><div class="grand-total"><span>الإجمالي النهائي</span><strong id="preview-total">0.00 ر.س</strong></div></div>
+          </div>
+          <footer class="sheet-footer"><span>© 2026 Saeed Pro</span><span>تم الإنشاء عبر فاتورة برو</span></footer>
+        </article>
+      </div>
+    </section>
+
+    <div id="ad-slot-native" aria-label="مساحة إعلانية" role="complementary">
+      <span>مساحة إعلانية</span>
+      <!-- Mondiad Native placement can be inserted here. This area never appears in print. -->
+    </div>
+  </main>
+
+  <footer class="site-footer"><span>فاتورة برو</span><span>أداة مجانية لصناعة مستنداتك اليومية</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
