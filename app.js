@@ -78,6 +78,7 @@
     $('#tax-enabled').checked = state.taxEnabled;
     $('#tax-rate').disabled = !state.taxEnabled;
     $('#discount-mode').value = state.discountMode;
+    $('.input-with-suffix span').textContent = state.discountMode === 'percent' ? '%' : currentCurrency().symbol;
   }
 
   function renderEditorItems() {
@@ -159,7 +160,8 @@
     if (mainField) state[mainField] = event.target.value;
     if (event.target.id === 'discount-input') state.discount = Math.max(money(event.target.value), 0);
     if (event.target.id === 'tax-rate') state.taxRate = Math.min(100, Math.max(0, money(event.target.value)));
-    refresh();
+    renderPreview();
+    saveDraft();
   });
 
   $('#invoice-form').addEventListener('change', event => {
@@ -262,7 +264,7 @@
   $('#fp-logo-file').addEventListener('change',e=>uploadImage(e.target,'logo'));
   $('#fp-sign-file').addEventListener('change',e=>uploadImage(e.target,'signature'));
   $('#fp-logo-remove').onclick=()=>{state.logo='';renderPreview();persistExtra();};
-  $('#tax-enabled').onchange=e=>{state.taxEnabled=e.target.checked;if(state.taxEnabled&&!money(state.taxRate))state.taxRate=15;refresh();};
+  $('#tax-enabled').onchange=e=>{state.taxEnabled=e.target.checked;refresh();};
   $('#discount-mode').onchange=e=>{state.discountMode=e.target.value;refresh();};
   const canvas=$('#fp-canvas'), ctx=canvas.getContext('2d');let drawing=false, ink=false;
   function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);ink=false;drawing=false;}
