@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3b3e">
+  <meta name="description" content="فاتورة برو — صانع الفواتير وعروض الأسعار الفوري PDF">
+  <title>فاتورة برو | صانع الفواتير وعروض الأسعار الفوري PDF</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand"><span class="brand-mark">ف</span><span><strong>فاتورة برو</strong><small>صانع الفواتير الفوري</small></span></div>
+    <div class="top-actions"><button class="ghost-btn" id="resetBtn">مستند جديد</button><button class="primary-btn" id="printTop">حفظ PDF / طباعة</button></div>
+  </header>
+
+  <main class="workspace">
+    <section class="intro no-print"><div><p class="eyebrow">FATORA PRO · 2026</p><h1>أنشئ فاتورتك في أقل من دقيقة.</h1><p>أدخل بياناتك، راجع المعاينة مباشرة، ثم احفظ مستندًا مرتبًا بمقاس A4.</p></div><div class="intro-badge">خفيف<br><b>وسريع</b></div></section>
+
+    <div class="app-grid">
+      <section class="panel editor no-print" aria-label="محرر المستند">
+        <div class="panel-head"><div><span class="step">01</span><div><h2>بيانات المستند</h2><p>اختر نوع المستند وأكمل البيانات الأساسية.</p></div></div><span class="live-dot">معاينة حية</span></div>
+        <div class="segmented" role="group" aria-label="نوع المستند"><button class="seg active" data-doc="invoice">فاتورة مبيعات</button><button class="seg" data-doc="quote">عرض سعر رسمي</button></div>
+        <div class="field-grid two">
+          <label>اسم المتجر / المؤسسة<input id="sellerName" placeholder="مثال: متجر البسيري" autocomplete="organization"></label>
+          <label>رقم الجوال<input id="sellerPhone" placeholder="05xxxxxxxx" inputmode="tel"></label>
+          <label>اسم العميل<input id="customerName" placeholder="مثال: أحمد محمد"></label>
+          <label>رقم المستند<input id="docNumber" readonly></label>
+          <label>التاريخ<input id="docDate" type="date"></label>
+          <label>العملة<select id="currency"><option value="SAR">ريال سعودي · ر.س</option><option value="YER">ريال يمني · ر.ي</option><option value="USD">دولار · $</option><option value="AED">درهم إماراتي · د.إ</option></select></label>
+        </div>
+
+        <div class="section-title"><span class="step">02</span><div><h2>الأصناف والخدمات</h2><p>أضف البنود وسيحسب النظام المجموع تلقائيًا.</p></div></div>
+        <div class="items-editor" id="itemsEditor"></div>
+        <button class="add-btn" id="addItem">+ إضافة صنف جديد</button>
+
+        <div class="section-title"><span class="step">03</span><div><h2>التعديلات والضريبة</h2><p>الخصم والضريبة اختياريان.</p></div></div>
+        <div class="field-grid two compact"><label>الخصم <div class="input-affix"><input id="discount" type="number" min="0" step="0.01" value="0"><span>ر.ق</span></div></label><label>ضريبة القيمة المضافة<select id="vat"><option value="0">بدون ضريبة · 0%</option><option value="15">15%</option></select></label></div>
+        <label class="notes-label">ملاحظات إضافية<textarea id="notes" rows="3" placeholder="شروط الدفع، مدة صلاحية العرض، أو أي تنبيه للعميل..."></textarea></label>
+      </section>
+
+      <section class="preview-wrap">
+        <div class="preview-label no-print"><span>02 · المعاينة</span><span>مقاس A4</span></div>
+        <article class="invoice-paper" id="invoicePaper">
+          <div class="paper-top"><div class="paper-brand"><span class="paper-mark">ف</span><div><h2 id="paperSeller">اسم المتجر</h2><p id="paperPhone">رقم الجوال</p></div></div><div class="doc-meta"><span class="doc-type" id="paperType">فاتورة مبيعات</span><strong id="paperNumber">INV-2026-001</strong><span id="paperDate">التاريخ</span></div></div>
+          <div class="paper-rule"></div>
+          <div class="bill-to"><div><span>فاتورة إلى</span><strong id="paperCustomer">عميل نقدي</strong></div><div class="currency-chip" id="paperCurrency">ر.س · SAR</div></div>
+          <div class="paper-table"><div class="table-head"><span>البيان</span><span>الكمية</span><span>سعر الوحدة</span><span>الإجمالي</span></div><div id="paperRows"></div></div>
+          <div class="paper-bottom"><div class="paper-notes"><span>ملاحظات</span><p id="paperNotes">لا توجد ملاحظات إضافية.</p></div><div class="totals"><div><span>المجموع الفرعي</span><b id="subTotal">0.00</b></div><div><span>الخصم</span><b id="paperDiscount">0.00</b></div><div><span>الضريبة <em id="paperVatRate">0%</em></span><b id="paperVat">0.00</b></div><div class="grand"><span>الإجمالي النهائي</span><strong id="grandTotal">0.00</strong></div></div></div>
+          <div class="paper-footer"><span>شكرًا لتعاملكم معنا</span><span>© 2026 Saeed Pro</span></div>
+        </article>
+        <div id="ad-slot-native" class="ad-slot no-print" aria-label="مساحة إعلانية">مساحة إعلانية</div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
